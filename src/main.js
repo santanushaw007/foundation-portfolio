@@ -919,3 +919,49 @@ void main() {
 };
 
 init();
+
+// Header Navbar Scroll Effect & Mobile Drawer Navigation
+const initNavbar = () => {
+  const navbar = document.getElementById('navbar');
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        navToggle.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+
+        const targetId = link.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl && lenis) {
+            e.preventDefault();
+            lenis.scrollTo(targetEl, { offset: -60 });
+          }
+        }
+      });
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (navbar) {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+  }, { passive: true });
+};
+
+initNavbar();
+
